@@ -10,7 +10,7 @@ authors = [
 ]
 description = "A high-performance, tensor-vectorized Component-wise Gradient Boosting library in PyTorch."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -22,8 +22,10 @@ dependencies = [
     # Intel macOS: no torch release newer than 2.2, which requires numpy<2.
     "torch>=2.0.0; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "numpy>=1.21.0,<2.0.0; sys_platform == 'darwin' and platform_machine == 'x86_64'",
-    # All other platforms: torch>=2.3 supports numpy 2.
-    "torch>=2.3.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    # All other platforms: torch>=2.3 supports numpy 2, except on Windows,
+    # where this needs torch>=2.4.1 (pytorch/pytorch#131668).
+    "torch>=2.4.1; sys_platform == 'win32'",
+    "torch>=2.3.0; sys_platform != 'win32' and (sys_platform != 'darwin' or platform_machine != 'x86_64')",
     "numpy>=1.21.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "scikit-learn>=1.6.0",
     "scipy>=1.8.0"
